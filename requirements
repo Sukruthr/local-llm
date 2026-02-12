@@ -1,0 +1,8 @@
+fastapi[standard]
+httpx
+pydantic-settings
+slowapi
+uvicorn[standard]
+pytest
+pytest-asyncio
+ruff
