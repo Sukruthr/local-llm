@@ -79,6 +79,34 @@ curl example:
 BASE_URL="https://your-url.trycloudflare.com" \
 API_KEY="sk-your-key-here" \
 bash client/example_curl.sh
+
+# 1) list models
+curl -sS \
+  -H "Authorization: Bearer <your-real-api-key>" \
+  "https://<random>.trycloudflare.com/v1/models"
+
+# 2) chat completion (non-stream)
+curl -sS \
+  -H "Authorization: Bearer <your-real-api-key>" \
+  -H "Content-Type: application/json" \
+  -X POST "https://<random>.trycloudflare.com/v1/chat/completions" \
+  -d '{
+    "model":"llama3.2:3b",
+    "messages":[{"role":"user","content":"Hello"}]
+  }'
+
+# 3) chat completion (stream)
+curl -N -sS \
+  -H "Authorization: Bearer <your-real-api-key>" \
+  -H "Content-Type: application/json" \
+  -H "Accept: text/event-stream" \
+  -X POST "https://<random>.trycloudflare.com/v1/chat/completions" \
+  -d '{
+    "model":"llama3.2:3b",
+    "stream": true,
+    "messages":[{"role":"user","content":"Hello"}]
+  }'
+
 ```
 
 ## Current Phase Status
